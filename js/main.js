@@ -1,5 +1,5 @@
 /* =============================================================================
-   main.js — Navigatie, mobiel menu, custom cursor, paginatransities, footer
+   main.js — Navigatie, mobiel menu, paginatransities, footer
    ========================================================================== */
 (function () {
   'use strict';
@@ -64,38 +64,6 @@
     });
   }
 
-  /* --- Custom cursor ----------------------------------------------------- */
-  function initCursor() {
-    const cursor = document.getElementById('cursor');
-    if (!cursor || REDUCED || !hasGSAP) return;
-    const fine = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
-    if (!fine) return;
-
-    document.documentElement.classList.add('has-cursor');
-
-    const xTo = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
-    const yTo = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
-
-    window.addEventListener('mousemove', function (e) {
-      xTo(e.clientX);
-      yTo(e.clientY);
-    });
-
-    const hoverSel = 'img, .category-card, .portfolio-item, .work-item, .gallery__cell';
-    document.addEventListener('mouseover', function (e) {
-      if (e.target.closest(hoverSel)) {
-        cursor.classList.add('is-hovering');
-        gsap.to(cursor, { width: 52, height: 52, duration: 0.35, ease: 'power2.out' });
-      }
-    });
-    document.addEventListener('mouseout', function (e) {
-      if (e.target.closest(hoverSel) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(hoverSel))) {
-        cursor.classList.remove('is-hovering');
-        gsap.to(cursor, { width: 12, height: 12, duration: 0.35, ease: 'power2.out' });
-      }
-    });
-  }
-
   /* --- Paginatransities -------------------------------------------------- */
   function initPageTransitions() {
     const overlay = document.querySelector('.page-transition');
@@ -141,7 +109,6 @@
     fillSiteDetails();
     initNavScroll();
     initMobileMenu();
-    initCursor();
     initPageTransitions();
   });
 })();
